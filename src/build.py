@@ -4,38 +4,38 @@ import json, html, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
-G = "https://lh7-us.googleusercontent.com/sitesv-images-rt/"
-AVATAR = G + "APXyLQdt7AZmspLp9owtACZQ4pgpLKBsXUIcaLJvNJKh3VZZV0_0qp6n8cIddgG_1MXZxwumSUvkf9l5Gy-ihuwkCKmMn6b1MCaOqE1QP4HgXSHGlDdf5m0aE0gIt1oF0iiM2V4fwEo0p800nav2WhznlvEVklNWPXEeWPzqh2hYh3BDybW_Jk-MzZF5ziTyFBY=w16383"
 FIELD = [
- ("APXyLQc4LlCQLfLkHBdDIwSp8QT9imULHsbflxFOEG59KFPbOiUN_wNZsBWxEjoLDus9GbSUKkD5hn5fZ38VvzOx_f_D3C1KQziibL2XhJ5VtYUq7qgkghHo9HhWXGjb4AboXqRl1xrAICOXsCFJdVv0Ub68PD-dGyEKktHv8ZLzhPYzyyZLy_dimFSxt2FYIytAAUJaa6c9y73dmMJykx2CxtTf_QhRJtdpmHtcb64iSDU", "Measuring foliar and soil CH₄ and N₂O fluxes from street trees in downtown Toronto (Toronto Biochar Street Tree Experiment)"),
- ("APXyLQcBcgzHlh0r1h-yxX1UL9iGTNYIqf3RWXXxSaacgPpesmWPGe1AOS1OlDmv6krEs8ExIbOHyJyoXKEo2Jec2-G4DW398EljeDNX5oncOAM-VYG5dElp__-GbAfy63Zg1gBjCKZWFtVdst1v_OLNH_gbHppbHMi625HALuX5SiqZ2JAVTKK2NPVLHgpFXtztLGM7QO43jS_pdtD33Kg19ByntM8AdV_94O3RAUTgBkA", "Foliar gas exchange in temperate trees, Downsview Park, Ontario"),
- ("APXyLQens7pSuMclra9jWnt51U0l2G3EPhESlVFoB4r7CuqJXYyWonyEU3REOht3oIgCRsHciGE7v-tZRdV4nlhkqq8rcDDMwc2zPIeww1ra1IWgQo9teDZtags1R45o8N915OHF-7krTURmT1ELZIXOVYLUFW2J61bb_r_Ai7HZITwULEwRA6S0_l7ADSG2pp1UDae9KmlGuP33otR-uCPCnf7asvwRDJl2PjO_Tf2GNfE", "Greenhouse light-response experiment for foliar CH₄ and N₂O emissions"),
- ("APXyLQcY2A-rj-41Sa2Y5KOgcsl2ZOcVALyA02QKtnrP4cdfjaHgjc4u-km-Hsg86cpVtzGRGWBU3cacGqcdBDm4a0xoFHSM68wtft13IKYYQ_WDvR5DRa4odUe-c6i1g2D1XAmovR1Txuzrud6EneunvRzWJfk91AOe_6GnIFtHZHByRz8Qlk9OAl_HEJEHlXXd7KpWI8dl1PHoyNPF79AKLjJeDNWJaWIy7X0Z3jYUNgs", "Foliar gas exchange in tropical trees, Lawachara National Park, Bangladesh"),
- ("APXyLQf8db9aYVuac5aajFgmAcJ_meEw6LDzoDbd2UkI6aHBCHLPsGVHe0I9sHmfonoWzauPz2s1Y1MdO4VjbHyorZlC6FbDkY1PZRLdWUJwTsdpb52sq0G27gmjLX-_WVO4WZKhH_4fdtoXzzSmKK8EXq1hwaKhhrbQC1tPgeQstFVY52hsjEYkiLekXmNlNKuAlP9_0389wbpNzSmI8RR9dQ4P5F8BdlKgmVUCMA", "Soil GHG exchange in deep tropical soils, Lawachara, Bangladesh"),
+ ("photo-15.jpg", "Foliar flux measurements on a Toronto street tree"),
+ ("photo-17.jpg", "Leaf chamber measurement on an urban green roof"),
+ ("photo-03.jpg", "Foliar gas exchange measurements in the forest canopy"),
+ ("photo-06.jpg", "Greenhouse gas flux system on a green roof"),
+ ("photo-14.jpg", "Soil measurements beneath a street tree in downtown Toronto"),
+ ("photo-19.jpg", "Phyllosphere microbiology in the lab"),
 ]
-GALLERY = """APXyLQfX4OSxGGKBNAYg7CqQyQvI4lYtFtHy19xIkwU6QahAh1sajKZ-CbHYeiVX4F3VA8PDN5DXpBxLjGRJPMUyQMhUbwfl8nA_kNczI8FF5rY9ERxqyYiGyWQCG_zhyEXLahJGtTqWWXR4qJFo7GoYrpOdf8TwYN8OkOKFmlfTNO5qD-qIOI-JT83-nPXbDYOZxTbM4faCQDXSs2wafnElWSwB_zZ8FPiKxd-8wa_-Jn4
-APXyLQcJIAA_OmZ4yHhXyclZzNaX1GEcRHcI2WJu_0Fa1JzW7xY2JVqzLEfRvoFBA-V7vb4Ah36wuZdqdROUvU80y-o-MkpED6wHPqFylmhve0hMGLDksNzEtxO1AqRLjcE2BbjZ3tLYLqK9r8BPk6ezPsvbxgbORjUjqO6XbhxAo8sONw-MRkZSd4VJ1eIzPmV7pYM89S7fzE9rd30TPrL9IagIt8vSa_hcap-hEKAkbyk
-APXyLQfucouTojVzgLAKLvQCa-Vl2_o3AOJJZgJQUBHfPl-ugTIEErR4vNwOPh6zAhC6DM4t-d0OtaB1ov-ZmX3HYTSK9Ne_l_TrbJa3pmpnDWn4cP23wD6H-PbFJXp97OMUgcHsyp-jGkeoLF0A5rYBB3XVkf-yJ0qnTowd3HyzllN6tAaOlGBE033_GuhT-zHiMx0bbdLIP2aU1A7SvL423U7JX1qktcEt4DqeOnyLwgs
-APXyLQfkzmjXFUH6J-UfdEFnvnEI6XniK9uinj8AXTbvbTMr3F9hJ12WhDPgmnK9siVnvxP45rribKfufyXN-0uI-EPNOGpr4e7W7QtVLcaktC4D6dbCJpXsdRmbpiCNYVLroVReDEe675xx5SA4g8usdcxGlsiWsLL-ByLWZ73g-DT4_El6K3D0dBy8V3dZfY64wYrjfNJP_hswE2kTrzXhjyLLxrA3IwGJs7g7HmG6KU4
-APXyLQfCnPgicJm05JoVOjR_fXFjDjft6gzbqb8C8BRac-z8MB6Gm3dDJpz4JOg7Wo2V4UyM8oXlVJrbTU5v4cdI3DVKyDZHMQntLHGFBaRR_FDMQAIMk5stTW-eGF9TYpxd4eVZ4A_qH7qgpNm-sST_Qpug1Shw31KfRgQWvSvDRIG5B7cAXc30rZAE5X4v3HIpzeSo-88o2TnUNZct2JlsY6uJ--jx9gUsccN_D1VH
-APXyLQegdaBTCOkmawdBZOwR1RPRERo2VRdKJnOROP14jnVz86zVBAlox1y5o0l5YO3Wa7KJzv69oBpdevqXfteSpEUIshYOHnzScwKNHBTYpSG0SArSBGu-1lNgbG8vMxy1NyljXomcBtEwF8hxBi76tx9YqNl4xWEG1-KVd-QCOOerYgYKtLByrTJ379Zt-_gvvzlcL2Oku3bPyu9DIdh1MqgvfCI3mPIpJ7TVE5ri
-APXyLQcxy66SrefkKESI73_LMxpqp68pYrm-8xktwV6Mo-zLBTNBujJ15Tr7FI_v97L1nXC0Zi4NxFtNVhQsDAd5ImQ8mxsf-IMvqcL0NxCofOidc7ZUaQzDt6LA-LsAyD4zh5i-Z2N7erNWc2U8YfhMsGh8IGoGWqbtSza359EOE_RDeBQOWhBgCmfw2dMjobWbz52537xNTd3Lm1jRVeTDWjfdiZaPb0gydHpI0F97rA4
-APXyLQcLi9QLYl7zXYhbF2Q_4gELIfBRAgBh8sIR-bTcFdDU6DU-n51wT6kTG3DAOlA7by6MNFwfQnzS2kVzFnMxDpXkA7PAgwvhhp7dxUMyXOi7fOI5lRzd792GY3h_nwpxBpJYDr5xxTXFdPTpmfYAZgflm9_tz0Oz0RZQr1bGKfbx2j6TYZ-RiLlFwt4zORFHwkE80WsfiguAKe2aqvxiJmNIRwfKktS7AkSdF4utuD4
-APXyLQebcja3QAAAkujwq8zbnlTnB93fhWeVYZBzdwm_LB-4_k_nRYHryUrAIkTq0iP3m7rlz2iPVOOWYGKaXcaZ3OSJn3vIStlJgqSraO-KDtsSf39ZLbiUNAOL28J3WQ0vVGALRYGY0rcan46aLQdmhCs1Ca-PwZ5S8wbSPKo5hCTPr__5pGG8flQPnvrM_-unJuL2PuLjCsdazHSoy4hFmL_dNjsfIEEx5OlT5Nii
-APXyLQe47rN2n_ZbNCg3JaQfdxdj5nBjwNtrYSLiYOIFYRiNPwqTjjnLpOkoyVrdyxn5N9V8Q_SwhW-EeyO68GiU7VOm225AXIy5dweUSEjQyQO_ln5w8wAmniWEizACXRCYcg0ZnwaiN4SGrbBnIfj2aqsYLW0fjCx9YnUIq5G2WHBNYXfTfPkWtBeQpBkJNbVE0edK_OB24hop1gfxawV5kOT_a439abRKD1bFOOfPZMI
-APXyLQeEwDEap4YA_NV5pn3n_0OBYAhUKBUNTVNffVy8URldMVrawduJh0rytNfPUFMepsMTdlHmb2AZDgJ1JHu85YOzHbb7I-4ASfhvt1qiTPlw9XUAeqpIZwCyT8fCRVGyjcsHnFRQrfC3Bn2PFsrIH4tskr0LPgigWfMseL1QGPy_QICyUDPmylSEDlcmvoV1QAXYOp3NuH1YHpokDcTT9GGRUv78Se5OSVlKa9Sw
-APXyLQfMiIyl84IlAiHzfzZBbI2Dc7QjYdPbu_z_WUnyn05G5lAvpCvqrrHRiUSwK5GrmzkTqb4qz5B7yoqF8b3UP77OCQI6g3IDExdMw7WD6t7CYnMQie5o-T9L5DCiB_9LUbGt09LgmmW7Higs2dGV1wwDkxdp_Wy_hhsqFR4C0He_DuUhIDaBwdwUHXPF08S2AlWfabTQihKq0B1MOduRpOYEkGIdTwzFbYyDCBZuQIY
-APXyLQciO8jO0fv6QIWogpXKCO0CVj_woKnun4SpwzwFHKcooL71S92kmmscYZ3jq1Mw37oSCjP1XkCrvHIzNSPACX9m9-cngxkBfdBGbQ_1rVhVIoLWsFCDqOM7VHNzKx4kMM0C15a9P2_t70-6p4kq-MCqB7UMEHq_P-J-mBBX5PFt-Kidl92BBBkdHmOVjU6ZQM9ik_IKk8_3v30mcmsuIRJQF7F0H5Kcgp_A63wAmGc
-APXyLQfKCx7pC-j-ESLk6PNWs9n0e5tqACjcAZKenJPFgU0QivGFDYFOybBQj-cMe9Fm7wrZ9UCgq5PGDdiTmiA7oM6IlIKj3UcDTZOimo0_dC7nQHJ8LfIfCJzzyksf-GRojMCudag0JGz68Dr-giClGfd1xFkeGQsdMLRdmiLVehYden7dqtMUQ1KcDZF09GHhesoBRTAlJOwBX5GrBj27CstJShrvIjQY-8_IIHIpXuw
-APXyLQfxLZs_VEgVtOHeZ2mWW_5Di6w1bTK45Urh4MZrCu_U9z54-Pk5pTJLbVhVY8t25jYo38xMGgh0OQq-EN1pAB1YiGrzLh9oucQWRekzNs7yKXaLnTDgTXLJ4WniNjJ3LdQlET1tMQKRtivInDju2e1Dg96YXaAJnNjY0SJdWk6Rh4pz9Kl3EpsjTn_N12NtSNzx7dv5szAIpwvpxuHhAC7__b5_8dwbTfyrwU8vvyU
-APXyLQdX1ziRyk074vw_oRH-gea6Dr4f5gD0OsU2Z0ZzbthgB5KIWK1Zwnk0jV4LAWksM-0FO6s4iy-H-UcYc9p0yo0TxWKwB3hGrjXhtpN34VOC95tSu4gx_bq_7MIyJD5gQu6lJd7jHCuhRzbgEvj_vwqVQdFoBIWocqzOK97Q_Cd7vmhnrDzZjefW-z9s6vJucOqm8iH-K4kyRJj5D5WClz4zlV1jFtPvBr494aQn0go
-APXyLQdLUqJgKSrhElURm7k0_rUMpShKcxeFDd8lwIBggNZvQxAxveuCRuxH7kE7FKrZOyFyVAnXsWW0dSIriiHlU2RHJppE58KkFw5YNqfy3QcNhU3t27IYzgfmZmlk92xfxdzYtpxABo03wN9F3ptncl_Fxg-kk-UmCEp2FYRWv1pmE8Rw0M5ixIvDeAYFIFXaoQISRlz_nN8UgfETDsegSRpt125N3_DoEnsmY_6R
-APXyLQdBXdfIlvTFLOArBexGUyy00bi3fpNx6homTyCO3T7jeoYoFJxEasLWWsJcLwWv8dn8nTwXfeywnhtAwvePyV---VNm3PA1PHUqmOGzLD7r3icw_YjaxRvj_TJ6Hp5o-cztliDHNEdKLbZzMnoPko4bAS2k4dZGvNvUkpctaSZ4Q39_rdZXqxvvLZhglvFZP9_1N5bNg3qInSqI6-6bwU9c685go4Kh1-9Ql35Azd8
-APXyLQcDSYMzZ10e1rYQV22N841SQ6G2c0Crxem9MovYoJo7N10yBKpH9KHCmITcozwhlKVOR27rRUW70JO9DkCTQJzlfslLVya-VCFg5atuCj-OHR9WfL7n4kLtMbYr9Lm5x8RTwB0uWK2cgc_ShwkZheMLxiFCLW71buLXRd0nNX-kHFJsp5Z4YnXc3MadWoFdLKsvgEDTPPM0LFDmNsKMQOirW6z0aZ1c2DE1oOFUdTg
-APXyLQcA4g1l4Oi-rc3kUNwi_hFBuQrrbqNAVWF2BI0p1KWHoS2BbV7Q8ROoVj-sqf8dV3QtAOECO_A560VtcnxOYMKvCLRmOdnlXLJDqBFrjdIsxgVAk-pw1HLRh6l9xgKg6CjRJ0NOkOCPY4b73LXTJ2oWszl-cL0bz_S3QiNBON5Jibn6lSr_1LJk85cmfVI
-APXyLQc61UHS-xTVPH7am9xlOuoSieknOjDQok9jGaec3aX4gX0qtjXBONyxyx-gEG0rDQDsv1S1da9tI3gYnxBi9DmKxH20gw3l7A7m9GkXOZ6NPjQ1S4OUuo4hxP_EH52B79SL3QjY00L5guzOVE3Uv6jHa1qI3k60F7pmOSItktwUqrIYUGa7t7htg8P_iPwzxKDg_HyESN-7UxxKYqXo6Np5WGuz7Vc3cizOmbwfkyY""".split()
-
-def img(i, w=1280): return f"{G}{i}=w1280"
+GALLERY = [
+ ("photo-15.jpg", "Street tree flux measurements, Toronto"),
+ ("photo-16.jpg", "Chamber and analyzers on a street tree"),
+ ("photo-14.jpg", "Soil measurements beneath a street tree"),
+ ("photo-18.jpg", "Soil flux chamber at a street tree pit"),
+ ("photo-10.jpg", "Field measurements in a Toronto park"),
+ ("photo-11.jpg", "Portable gas analyzers in the field"),
+ ("photo-20.jpg", "Flux measurement setup in a temperate forest"),
+ ("photo-03.jpg", "Canopy access for foliar measurements"),
+ ("photo-04.jpg", "Fieldwork in dense forest understory"),
+ ("photo-05.jpg", "Stem chamber mounted on a tree trunk"),
+ ("photo-17.jpg", "Leaf chamber on a green roof"),
+ ("photo-06.jpg", "Green roof flux system"),
+ ("photo-02.jpg", "Soil collar on a green roof plot"),
+ ("photo-12.jpg", "Leaf chamber in a controlled experiment"),
+ ("photo-09.jpg", "Greenhouse measurements"),
+ ("photo-13.jpg", "Mesocosm experiment with gas analyzers"),
+ ("photo-01.jpg", "Soil sampling in the field"),
+ ("photo-19.jpg", "Microbiology work in the lab"),
+ ("photo-07.jpg", "Presenting research"),
+ ("photo-08.jpg", "Research event at the University of Toronto"),
+]
+AVATAR = "favicon.svg"
+def img(i, w=1280): return "images/" + i
 E = html.escape
 PUBS = json.loads((SRC / "pubs.json").read_text())
 
@@ -63,7 +63,7 @@ def page(fname, title, desc, body, extra_js=""):
 <meta property="og:title" content="{E(full)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{AVATAR}">
+<meta property="og:image" content="https://kmrkarim.ca/images/photo-15.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@ def page(fname, title, desc, body, extra_js=""):
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html"><img src="{AVATAR}" alt="" width="36" height="36">Rezaul Karim</a>
+<a class="brand" href="index.html"><img src="{AVATAR}" alt="" width="36" height="36" style="border:0;border-radius:8px">Rezaul Karim</a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="main" id="nav" aria-label="Main">{nav}</nav>
 </div></header>
@@ -84,7 +84,7 @@ def page(fname, title, desc, body, extra_js=""):
 <div><h3>Contact</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a><br>33 Willcocks Street<br>Toronto, ON M5S 3B3, Canada</p></div>
 <div><h3>Profiles</h3><ul style="list-style:none;padding:0;margin:0;line-height:2">{links}</ul></div>
 </div>
-<p class="fine">&copy; <span id="yr">2026</span> Rezaul Karim. Field photographs by the Thomas Lab, University of Toronto.</p>
+<p class="fine">&copy; <span id="yr">2026</span> Rezaul Karim.</p>
 </div></footer>
 <script src="site.js"></script>{extra_js}
 </body>
@@ -167,13 +167,13 @@ home = f"""
 <p>I am a Postdoctoral Researcher at the John H. Daniels Faculty of Architecture, Landscape, and Design, University of Toronto. I completed my Ph.D. in Forestry (2026) at the Institute of Forestry and Conservation, University of Toronto, in Professor Sean Thomas' lab, where I worked on emissions and sinks of CH&#8324; and N&#8322;O from tree leaves and stems across forests and urban ecosystems.</p>
 <p>I hold an M.Sc. (2019) and a B.Sc. (2017) in Forestry and Environmental Science from Shahjalal University of Science and Technology, Bangladesh. From 2020 to 2022 I worked as a research assistant on several projects that led to peer-reviewed publications. My overarching goal is to understand greenhouse gas fluxes in forest and urban ecosystems and to inform climate change mitigation.</p>
 </div>
-<figure><img src="{img(FIELD[0][0])}" alt="{E(FIELD[0][1])}"><figcaption>{E(FIELD[0][1])}</figcaption></figure>
+<figure><img src="images/photo-07.jpg" alt="Rezaul Karim presenting research"><figcaption>Presenting research at the University of Toronto</figcaption></figure>
 </div></section>
 
 <section class="band soft"><div class="wrap">
 <h2>Research themes</h2>
 <p class="meta">Four connected lines of work. Details on the <a href="research.html">research page</a>.</p>
-<div class="grid3" style="margin-top:22px">{theme_html}</div>
+<div class="grid4" style="margin-top:22px">{theme_html}</div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -217,7 +217,7 @@ proj_html = "".join(f'<article class="proj"><div class="side"><span class="tag{"
 research = f"""
 <section class="pagehead"><div class="wrap"><h1>Research</h1><p>Greenhouse gas exchange between vegetation, soils and the atmosphere, from leaf to landscape.</p></div></section>
 <section class="band"><div class="wrap">
-<div class="grid3" style="margin-bottom:44px">{theme_html}</div>
+<div class="grid4" style="margin-bottom:44px">{theme_html}</div>
 <h2>Projects</h2>
 {proj_html}
 <h2 style="margin-top:48px">Methods</h2>
@@ -263,9 +263,9 @@ newsp = f"""
 write("news.html", page("news.html", "News", "News and media coverage of Rezaul Karim's research.", newsp))
 
 # ---------- GALLERY ----------
-gal = "".join(f'<button type="button" data-i="{n}" aria-label="Open photo {n+1}"><img src="{img(i, 900)}" data-full="{img(i, 1600)}" alt="Field and lab photograph {n+1}" loading="lazy"></button>' for n, i in enumerate(GALLERY))
+gal = "".join(f'<button type="button" data-i="{n}" aria-label="Open photo: {E(c)}"><img src="{img(i)}" data-full="{img(i)}" alt="{E(c)}" loading="lazy"></button>' for n, (i, c) in enumerate(GALLERY))
 galp = f"""
-<section class="pagehead"><div class="wrap"><h1>Gallery</h1><p>Fieldwork and lab moments, including soil temperature measurements beneath street trees in Toronto.</p></div></section>
+<section class="pagehead"><div class="wrap"><h1>Gallery</h1><p>Fieldwork, experiments and events.</p></div></section>
 <section class="band"><div class="wrap"><div class="gallery" id="gallery">{gal}</div></div></section>
 <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><img alt=""><button class="lb-close" aria-label="Close">&times;</button><button class="lb-prev" aria-label="Previous">&#8249;</button><button class="lb-next" aria-label="Next">&#8250;</button></div>
 """
