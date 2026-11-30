@@ -135,7 +135,7 @@ home = f"""
 <div class="chips">{"".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in LINKS[:4])}</div>
 <a class="btn" href="publications.html">Publications</a> <a class="btn ghost" href="contact.html">Get in touch</a>
 </div>
-<div><div class="fig">{hero_svg}</div><div class="legend"><span><i class="k ch4"></i>CH&#8324;</span><span><i class="k n2o"></i>N&#8322;O</span><span><i class="k co2"></i>CO&#8322;</span></div></div>
+<div class="fig">{hero_svg}</div>
 </div></section>
 
 <section class="band"><div class="wrap">

@@ -129,8 +129,3 @@ footer .fine{margin-top:30px;font-size:13.5px;color:#9fc0ae}
 .bub.out{animation-name:gasOut}.bub.in{animation-name:gasIn}}
 @keyframes gasOut{0%{transform:translate(0,0) scale(.35);opacity:0}15%{opacity:1}75%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
 @keyframes gasIn{0%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}15%{opacity:1}75%{opacity:1}100%{transform:translate(0,0) scale(.3);opacity:0}}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:10px;font-size:13.5px;color:#cfe3d8}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend .k{width:12px;height:12px;border-radius:50%;display:inline-block}
-.k.ch4{background:#e4572e}.k.n2o{background:#3f88c5}.k.co2{background:#c9d3ce}
-.legend .note{flex-basis:100%;justify-content:center;color:#a9c7b7;font-size:13px}
