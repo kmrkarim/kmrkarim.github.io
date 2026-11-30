@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the static site into the repository root. Run: python3 src/build.py"""
-import json, html, pathlib, re
+import json, html, pathlib, re, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -49,6 +49,8 @@ EMAIL = "rezaul.karim@mail.utoronto.ca"
 NAV = [("index.html", "Home"), ("research.html", "Research"), ("publications.html", "Publications"),
  ("teaching.html", "Teaching & awards"), ("news.html", "News"), ("gallery.html", "Gallery"), ("contact.html", "Contact")]
 
+def V(f): return hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8]
+
 def page(fname, title, desc, body, extra_js=""):
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fname else ""}>{n}</a>' for h, n in NAV)
     links = "".join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n, u in LINKS)
@@ -67,7 +69,7 @@ def page(fname, title, desc, body, extra_js=""):
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={V('style.css')}">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -86,7 +88,7 @@ def page(fname, title, desc, body, extra_js=""):
 </div>
 <p class="fine">&copy; <span id="yr">2026</span> Rezaul Karim.</p>
 </div></footer>
-<script src="site.js"></script>{extra_js}
+<script src="site.js?v={V('site.js')}"></script>{extra_js}
 </body>
 </html>
 """
@@ -133,7 +135,7 @@ home = f"""
 <div class="chips">{"".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in LINKS[:4])}</div>
 <a class="btn" href="publications.html">Publications</a> <a class="btn ghost" href="contact.html">Get in touch</a>
 </div>
-<div><div class="fig">{hero_svg}</div><div class="legend"><span><i class="k ch4"></i>CH&#8324;</span><span><i class="k n2o"></i>N&#8322;O</span><span><i class="k co2"></i>CO&#8322;</span><span class="note">Bubbles rising: emission. Bubbles entering leaf or soil: uptake.</span></div></div>
+<div><div class="fig">{hero_svg}</div><div class="legend"><span><i class="k ch4"></i>CH&#8324;</span><span><i class="k n2o"></i>N&#8322;O</span><span><i class="k co2"></i>CO&#8322;</span></div></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -185,7 +187,7 @@ pub_body = f"""
 <div id="list"></div>
 </div></section>
 """
-pub_js = "<script>window.PUBS=" + json.dumps(PUBS, ensure_ascii=False) + ";</script><script src=\"pubs.js\"></script>"
+pub_js = "<script>window.PUBS=" + json.dumps(PUBS, ensure_ascii=False) + ";</script><script src=\"pubs.js?v=" + V("pubs.js") + "\"></script>"
 write("publications.html", page("publications.html", "Publications", "Peer-reviewed publications by Rezaul Karim on foliar methane and nitrous oxide fluxes, biochar, urban trees, mangroves and tropical forests.", pub_body, pub_js))
 
 # ---------- RESEARCH ----------
