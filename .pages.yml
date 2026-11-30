@@ -1,0 +1,136 @@
+# Pages CMS configuration: https://pagescms.org
+# Sign in at https://app.pagescms.org with GitHub and open this repository.
+media:
+  input: images
+  output: images
+
+content:
+  - name: profile
+    label: Profile and About
+    type: file
+    path: data/profile.json
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: title, label: Position (shown under your name), type: string }
+      - { name: tagline, label: Short introduction (home page top), type: text }
+      - { name: about, label: About text (leave an empty line between paragraphs), type: text }
+      - { name: about_photo, label: About photo, type: image }
+      - { name: avatar, label: Small round header photo (square image), type: image }
+      - name: extra_stats
+        label: Extra numbers on home page (publication counts are automatic)
+        type: object
+        list: { max: 2 }
+        fields:
+          - { name: value, label: Number, type: string }
+          - { name: label, label: Label, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: address, label: Address, type: text }
+      - name: links
+        label: Profile links (first four also appear on home page)
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: url, label: Link, type: string }
+      - { name: methods, label: Methods paragraph (research page), type: text }
+
+  - name: publications
+    label: Publications
+    type: file
+    path: data/publications.json
+    list: true
+    fields:
+      - { name: year, label: Year, type: number, required: true }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: authors, label: "Authors (e.g. Karim, M.R., Thomas, S.C.)", type: string }
+      - { name: journal, label: Journal or book, type: string }
+      - { name: volume, label: "Volume, issue, pages (optional)", type: string }
+      - { name: doi, label: "DOI (e.g. 10.1111/nph.71433)", type: string }
+      - name: topic
+        label: Topic
+        type: select
+        options:
+          values: [Greenhouse gas fluxes, Remote sensing and landscapes, Forest and mangrove ecology, Soil and biochar]
+      - { name: book_chapter, label: Book chapter, type: boolean }
+
+  - name: news
+    label: News
+    type: file
+    path: data/news.json
+    list: true
+    fields:
+      - { name: headline, label: Headline, type: string, required: true }
+      - { name: source, label: Source, type: string }
+      - { name: date, label: "Date (e.g. April 2026)", type: string }
+      - { name: url, label: Link, type: string }
+
+  - name: projects
+    label: Research projects
+    type: file
+    path: data/projects.json
+    list: true
+    fields:
+      - name: status
+        label: Status
+        type: select
+        options:
+          values: [Ongoing, Previous]
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description, type: text }
+      - { name: partners, label: "Partners or site (optional)", type: string }
+
+  - name: themes
+    label: Research themes
+    type: file
+    path: data/themes.json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: description, label: Description, type: text }
+
+  - name: awards
+    label: Awards and fellowships
+    type: file
+    path: data/awards.json
+    list: true
+    fields:
+      - { name: title, label: Award, type: string, required: true }
+      - { name: years, label: Year(s), type: string }
+      - { name: description, label: Description, type: text }
+
+  - name: teaching
+    label: Teaching
+    type: file
+    path: data/teaching.json
+    fields:
+      - { name: role, label: Role, type: string }
+      - { name: place, label: Institution, type: string }
+      - { name: period, label: Period, type: string }
+      - name: courses
+        label: Courses
+        type: object
+        list: true
+        fields:
+          - { name: course, label: Course name, type: string }
+          - { name: code, label: Code, type: string }
+          - { name: level, label: Level, type: string }
+          - { name: class_size, label: Class size, type: string }
+      - { name: responsibilities, label: Responsibilities, type: text }
+
+  - name: field_photos
+    label: Home page photos (Research in action)
+    type: file
+    path: data/field_photos.json
+    list: true
+    fields:
+      - { name: image, label: Photo, type: image }
+      - { name: caption, label: Caption, type: string }
+
+  - name: gallery
+    label: Gallery
+    type: file
+    path: data/gallery.json
+    list: true
+    fields:
+      - { name: image, label: Photo, type: image }
+      - { name: caption, label: Caption, type: string }

@@ -1,0 +1,38 @@
+[
+  {
+    "status": "Ongoing",
+    "title": "Greenhouse gas flux patterns in soils and trees",
+    "description": "Fluxes of methane and nitrous oxide from forest soils and from urban and degraded environments, and from trees and other plants. Work spans tropical and temperate species and asks how leaf traits, light, soil conditions and phyllosphere microbes control leaf-level exchange.",
+    "partners": ""
+  },
+  {
+    "status": "Ongoing",
+    "title": "Toronto Biochar Street Tree Experiment",
+    "description": "In collaboration with the City of Toronto, the Thomas Lab tests the effects of biochar on City-managed street trees. The study covers the four species most commonly planted on hard-surface sites in Toronto: hackberry (Celtis occidentalis), honey locust (Gleditsia triacanthos), elm (Ulmus spp., mainly U. americana hybrids) and Kentucky coffee tree (Gymnocladus dioicus). The biochar is produced by pyrolysis of wood waste and supplied by industry partners Titan Clean Energy Projects and Haliburton Biochar. With more than 200 street trees in the downtown core, it is the first large-scale designed experiment of biochar effects on street trees globally.",
+    "partners": "City of Toronto, Titan Clean Energy Projects, Haliburton Biochar"
+  },
+  {
+    "status": "Ongoing",
+    "title": "Haliburton Forest Mega-Plot, Ontario",
+    "description": "A long-term stand-level plot network that supports scientific understanding of temperate forest ecosystems and helps solve applied management problems.",
+    "partners": ""
+  },
+  {
+    "status": "Previous",
+    "title": "Protecting ecosystems and livelihoods of the Sundarbans",
+    "description": "The Sundarbans, a UNESCO World Heritage Site shared by India and Bangladesh, is the world's largest mangrove forest and supports 7.2 million people. It faces wildfire, storms, erosion, net area loss and pollution. This project analysed the Indian and Bangladesh Sundarbans and compared them with Indonesian mangroves, linking forest and habitat conservation with livelihood improvement through collaboration among experts from Australia, India, Bangladesh and Indonesia.",
+    "partners": "Australia, India, Bangladesh, Indonesia"
+  },
+  {
+    "status": "Previous",
+    "title": "Combating climate change with biochar in Bangladesh",
+    "description": "Field and laboratory studies of biochar as a soil amendment in degraded managed ecosystems and agricultural systems of northeastern Bangladesh, including effects on soil physicochemical properties, greenhouse gas fluxes, seed germination and early crop growth.",
+    "partners": ""
+  },
+  {
+    "status": "Previous",
+    "title": "Tree diversity drives carbon dynamics: implications for REDD+ in Bangladesh",
+    "description": "Bangladesh's REDD+ readiness roadmap overlooked soil carbon fluxes and the link between tree species diversity and carbon pools. This study established 100 randomly placed 20 m × 20 m plots in Lawachara National Park to measure tree diversity, above-ground tree carbon, soil organic carbon and soil carbon fluxes, and to quantify how carbon enhancement interacts with diversity conservation.",
+    "partners": "Lawachara National Park"
+  }
+]

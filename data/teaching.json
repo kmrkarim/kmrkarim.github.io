@@ -1,0 +1,38 @@
+{
+  "role": "Teaching assistant",
+  "place": "Faculty of Forestry, University of Toronto",
+  "period": "January 2023 onward",
+  "courses": [
+    {
+      "course": "Applied Forest Ecology and Silviculture",
+      "code": "FOR3002HF",
+      "level": "Graduate",
+      "class_size": "~35"
+    },
+    {
+      "course": "Forest Conservation Biology",
+      "code": "FOR3009HS",
+      "level": "Graduate",
+      "class_size": "~30"
+    },
+    {
+      "course": "Conservation of Tropical and Sub-tropical Forests",
+      "code": "FOR201H1S",
+      "level": "Undergraduate",
+      "class_size": "~210"
+    },
+    {
+      "course": "Forest Products in Sustainable Forestry",
+      "code": "FOR300H1S",
+      "level": "Undergraduate",
+      "class_size": "~35"
+    },
+    {
+      "course": "Conservation of Canada's Forests",
+      "code": "FOR200H1F",
+      "level": "Undergraduate",
+      "class_size": "~230"
+    }
+  ],
+  "responsibilities": "Conducting tutorials and laboratory sessions, grading assignments and final examinations, and holding weekly office hours to assist and mentor students."
+}

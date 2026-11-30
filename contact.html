@@ -12,32 +12,30 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=b2442e7d">
+<link rel="stylesheet" href="style.css?v=09a733f3">
 </head>
-<body>
+<body data-page="contact">
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html"><img src="images/avatar.jpg" alt="" width="36" height="36">Rezaul Karim</a>
+<a class="brand" href="index.html"><img src="images/avatar.jpg" alt="" width="36" height="36" data-bind="avatar">Rezaul Karim</a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="main" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching & awards</a><a href="news.html">News</a><a href="gallery.html">Gallery</a><a href="contact.html" aria-current=page>Contact</a></nav>
 </div></header>
 <main>
-
-<section class="pagehead"><div class="wrap"><h1>Contact</h1><p>For collaboration, data requests or student inquiries.</p></div></section>
+<section class="pagehead"><div class="wrap"><h1>Contact</h1><p id="contact-sub"></p></div></section>
 <section class="band"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:40px">
-<div><h2>Email</h2><p><a href="mailto:rezaul.karim@mail.utoronto.ca" style="font-size:19px">rezaul.karim@mail.utoronto.ca</a></p>
-<h2 style="margin-top:28px">Address</h2><p>John H. Daniels Faculty of Architecture, Landscape, and Design<br>University of Toronto<br>33 Willcocks Street<br>Toronto, ON M5S 3B3, Canada</p></div>
-<div><h2>Profiles</h2><ul class="ruled"><li><a href="https://scholar.google.com/citations?user=PLimyIoAAAAJ&hl=en" rel="noopener"><strong>Google Scholar</strong></a></li><li><a href="https://orcid.org/0000-0002-1003-3602" rel="noopener"><strong>ORCID</strong></a></li><li><a href="https://www.researchgate.net/profile/Md-Karim-133" rel="noopener"><strong>ResearchGate</strong></a></li><li><a href="https://github.com/kmrkarim" rel="noopener"><strong>GitHub</strong></a></li><li><a href="https://www.linkedin.com/in/ronykarim/" rel="noopener"><strong>LinkedIn</strong></a></li><li><a href="https://x.com/ronykarim2" rel="noopener"><strong>X</strong></a></li></ul></div>
+<div><h2>Email</h2><p><a data-bind="email-link" style="font-size:19px"></a></p>
+<h2 style="margin-top:28px">Address</h2><p data-bind="address" style="white-space:pre-line"></p></div>
+<div><h2>Profiles</h2><ul class="ruled" id="contact-links"></ul></div>
 </div></section>
-
 </main>
 <footer><div class="wrap">
 <div class="cols">
-<div><h3>Rezaul Karim, Ph.D.</h3><p>Postdoctoral Researcher<br>John H. Daniels Faculty of Architecture, Landscape, and Design<br>University of Toronto</p></div>
-<div><h3>Contact</h3><p><a href="mailto:rezaul.karim@mail.utoronto.ca">rezaul.karim@mail.utoronto.ca</a><br>33 Willcocks Street<br>Toronto, ON M5S 3B3, Canada</p></div>
-<div><h3>Profiles</h3><ul style="list-style:none;padding:0;margin:0;line-height:2"><li><a href="https://scholar.google.com/citations?user=PLimyIoAAAAJ&hl=en" rel="noopener">Google Scholar</a></li><li><a href="https://orcid.org/0000-0002-1003-3602" rel="noopener">ORCID</a></li><li><a href="https://www.researchgate.net/profile/Md-Karim-133" rel="noopener">ResearchGate</a></li><li><a href="https://github.com/kmrkarim" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/ronykarim/" rel="noopener">LinkedIn</a></li><li><a href="https://x.com/ronykarim2" rel="noopener">X</a></li></ul></div>
+<div><h3 data-bind="name">Rezaul Karim</h3><p data-bind="title"></p></div>
+<div><h3>Contact</h3><p><a data-bind="email-link"></a><br><span data-bind="address" style="white-space:pre-line"></span></p></div>
+<div><h3>Profiles</h3><ul id="footer-links" style="list-style:none;padding:0;margin:0;line-height:2"></ul></div>
 </div>
 <p class="fine">&copy; <span id="yr">2026</span> Rezaul Karim.</p>
 </div></footer>
-<script src="site.js?v=164b2631"></script>
+<script src="site.js?v=bfc9f2f2"></script>
 </body>
 </html>

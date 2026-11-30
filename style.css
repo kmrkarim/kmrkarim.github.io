@@ -129,3 +129,6 @@ footer .fine{margin-top:30px;font-size:13.5px;color:#9fc0ae}
 .bub.out{animation-name:gasOut}.bub.in{animation-name:gasIn}}
 @keyframes gasOut{0%{transform:translate(0,0) scale(.35);opacity:0}15%{opacity:1}75%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
 @keyframes gasIn{0%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}15%{opacity:1}75%{opacity:1}100%{transform:translate(0,0) scale(.3);opacity:0}}
+.pub .links .cite{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--link);cursor:pointer;min-height:36px;white-space:nowrap}
+#topics .tag{cursor:pointer;min-height:36px;font:inherit;font-size:13.5px;margin:0 6px 8px 0}
+.stack td{padding:12px 8px 12px 0;border-bottom:1px solid var(--line)}
