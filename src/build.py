@@ -5,7 +5,7 @@ import json, html, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 G = "https://lh7-us.googleusercontent.com/sitesv-images-rt/"
-AVATAR = G + "APXyLQdt7AZmspLp9owtACZQ4pgpLKBsXUIcaLJvNJKh3VZZV0_0qp6n8cIddgG_1MXZxwumSUvkf9l5Gy-ihuwkCKmMn6b1MCaOqE1QP4HgXSHGlDdf5m0aE0gIt1oF0iiM2V4fwEo0p800nav2WhznlvEVklNWPXEeWPzqh2hYh3BDybW_Jk-MzZF5ziTyFBY=w400"
+AVATAR = G + "APXyLQdt7AZmspLp9owtACZQ4pgpLKBsXUIcaLJvNJKh3VZZV0_0qp6n8cIddgG_1MXZxwumSUvkf9l5Gy-ihuwkCKmMn6b1MCaOqE1QP4HgXSHGlDdf5m0aE0gIt1oF0iiM2V4fwEo0p800nav2WhznlvEVklNWPXEeWPzqh2hYh3BDybW_Jk-MzZF5ziTyFBY=w16383"
 FIELD = [
  ("APXyLQc4LlCQLfLkHBdDIwSp8QT9imULHsbflxFOEG59KFPbOiUN_wNZsBWxEjoLDus9GbSUKkD5hn5fZ38VvzOx_f_D3C1KQziibL2XhJ5VtYUq7qgkghHo9HhWXGjb4AboXqRl1xrAICOXsCFJdVv0Ub68PD-dGyEKktHv8ZLzhPYzyyZLy_dimFSxt2FYIytAAUJaa6c9y73dmMJykx2CxtTf_QhRJtdpmHtcb64iSDU", "Measuring foliar and soil CH₄ and N₂O fluxes from street trees in downtown Toronto (Toronto Biochar Street Tree Experiment)"),
  ("APXyLQcBcgzHlh0r1h-yxX1UL9iGTNYIqf3RWXXxSaacgPpesmWPGe1AOS1OlDmv6krEs8ExIbOHyJyoXKEo2Jec2-G4DW398EljeDNX5oncOAM-VYG5dElp__-GbAfy63Zg1gBjCKZWFtVdst1v_OLNH_gbHppbHMi625HALuX5SiqZ2JAVTKK2NPVLHgpFXtztLGM7QO43jS_pdtD33Kg19ByntM8AdV_94O3RAUTgBkA", "Foliar gas exchange in temperate trees, Downsview Park, Ontario"),
@@ -36,7 +36,7 @@ APXyLQcDSYMzZ10e1rYQV22N841SQ6G2c0Crxem9MovYoJo7N10yBKpH9KHCmITcozwhlKVOR27rRUW7
 APXyLQcA4g1l4Oi-rc3kUNwi_hFBuQrrbqNAVWF2BI0p1KWHoS2BbV7Q8ROoVj-sqf8dV3QtAOECO_A560VtcnxOYMKvCLRmOdnlXLJDqBFrjdIsxgVAk-pw1HLRh6l9xgKg6CjRJ0NOkOCPY4b73LXTJ2oWszl-cL0bz_S3QiNBON5Jibn6lSr_1LJk85cmfVI
 APXyLQc61UHS-xTVPH7am9xlOuoSieknOjDQok9jGaec3aX4gX0qtjXBONyxyx-gEG0rDQDsv1S1da9tI3gYnxBi9DmKxH20gw3l7A7m9GkXOZ6NPjQ1S4OUuo4hxP_EH52B79SL3QjY00L5guzOVE3Uv6jHa1qI3k60F7pmOSItktwUqrIYUGa7t7htg8P_iPwzxKDg_HyESN-7UxxKYqXo6Np5WGuz7Vc3cizOmbwfkyY""".split()
 
-def img(i, w=1280): return f"{G}{i}=w{w}"
+def img(i, w=1280): return f"{G}{i}=w1280"
 E = html.escape
 PUBS = json.loads((SRC / "pubs.json").read_text())
 
