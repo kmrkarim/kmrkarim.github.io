@@ -99,24 +99,8 @@ def write(name, s): (ROOT / name).write_text(s)
 # ---------- HOME ----------
 years = sorted({p["y"] for p in PUBS})
 first_author = sum(1 for p in PUBS if p["a"].startswith("Karim"))
-hero_svg = """<svg viewBox="0 0 460 420" role="img" aria-label="Leaf exchanging methane and nitrous oxide with the air above a flux chamber trace">
-<defs><linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd3a8"/><stop offset="1" stop-color="#3f8f5f"/></linearGradient>
-<linearGradient id="lf2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2e7a50"/><stop offset="1" stop-color="#5fae7c"/></linearGradient></defs>
-<rect x="18" y="300" width="424" height="100" rx="14" fill="#0b2a1f"/>
-<path d="M36 372 C 90 370, 120 366, 150 352 S 210 318, 250 330 S 320 346, 360 322 S 410 312, 424 314" fill="none" stroke="#e4572e" stroke-width="3"/>
-<path d="M36 384 C 100 382, 150 380, 200 372 S 300 364, 340 360 S 400 356, 424 354" fill="none" stroke="#7fb6e3" stroke-width="3" stroke-dasharray="6 5"/>
-<text x="36" y="324" fill="#cfe3d8" font-size="13" font-family="Inter,sans-serif">Chamber trace</text>
-<text x="350" y="300" fill="#f39a7d" font-size="13" font-family="Inter,sans-serif" dy="-6">CH&#8324;</text>
-<text x="396" y="300" fill="#a9d0ef" font-size="13" font-family="Inter,sans-serif" dy="-6">N&#8322;O</text>
-<path d="M230 288 L230 236" stroke="#2b5d44" stroke-width="7" stroke-linecap="round"/>
-<path d="M230 240 C 140 230, 96 150, 128 70 C 200 84, 256 140, 230 240 Z" fill="url(#lf)"/>
-<path d="M230 240 C 160 196, 140 130, 128 70" fill="none" stroke="#e6f5ec" stroke-width="2" opacity=".8"/>
-<path d="M232 236 C 300 230, 350 170, 336 104 C 280 112, 226 160, 232 236 Z" fill="url(#lf2)"/>
-<path d="M232 236 C 286 200, 318 150, 336 104" fill="none" stroke="#e6f5ec" stroke-width="2" opacity=".6"/>
-<g class="flux"><path d="M150 62 v-30" stroke="#e4572e" stroke-width="4" stroke-linecap="round"/><path d="M140 40 l10 -12 l10 12" fill="none" stroke="#e4572e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g class="flux d2"><path d="M318 96 v-30" stroke="#7fb6e3" stroke-width="4" stroke-linecap="round"/><path d="M308 74 l10 -12 l10 12" fill="none" stroke="#7fb6e3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g class="flux d3"><path d="M200 120 v-30" stroke="#e4572e" stroke-width="4" stroke-linecap="round"/><path d="M190 98 l10 -12 l10 12" fill="none" stroke="#e4572e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
-</svg>"""
+import sys; sys.path.insert(0, str(SRC)); from hero import hero_svg as _hero
+hero_svg = _hero()
 
 recent = sorted(PUBS, key=lambda p: -p["y"])[:4]
 def publi(p):
@@ -149,7 +133,7 @@ home = f"""
 <div class="chips">{"".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in LINKS[:4])}</div>
 <a class="btn" href="publications.html">Publications</a> <a class="btn ghost" href="contact.html">Get in touch</a>
 </div>
-<div class="fig">{hero_svg}</div>
+<div><div class="fig">{hero_svg}</div><div class="legend"><span><i class="k ch4"></i>CH&#8324;</span><span><i class="k n2o"></i>N&#8322;O</span><span><i class="k co2"></i>CO&#8322;</span><span class="note">Bubbles rising: emission. Bubbles entering leaf or soil: uptake.</span></div></div>
 </div></section>
 
 <section class="band"><div class="wrap">
