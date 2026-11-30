@@ -34,7 +34,7 @@ GALLERY = [
  ("photo-07.jpg", "Presenting research"),
  ("photo-08.jpg", "Research event at the University of Toronto"),
 ]
-AVATAR = "favicon.svg"
+AVATAR = "images/avatar.jpg"
 def img(i, w=1280): return "images/" + i
 E = html.escape
 PUBS = json.loads((SRC / "pubs.json").read_text())
@@ -63,7 +63,7 @@ def page(fname, title, desc, body, extra_js=""):
 <meta property="og:title" content="{E(full)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://kmrkarim.ca/images/photo-15.jpg">
+<meta property="og:image" content="https://kmrkarim.ca/images/about.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@ def page(fname, title, desc, body, extra_js=""):
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html"><img src="{AVATAR}" alt="" width="36" height="36" style="border:0;border-radius:8px">Rezaul Karim</a>
+<a class="brand" href="index.html"><img src="{AVATAR}" alt="" width="36" height="36">Rezaul Karim</a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="main" id="nav" aria-label="Main">{nav}</nav>
 </div></header>
@@ -167,7 +167,7 @@ home = f"""
 <p>I am a Postdoctoral Researcher at the John H. Daniels Faculty of Architecture, Landscape, and Design, University of Toronto. I completed my Ph.D. in Forestry (2026) at the Institute of Forestry and Conservation, University of Toronto, in Professor Sean Thomas' lab, where I worked on emissions and sinks of CH&#8324; and N&#8322;O from tree leaves and stems across forests and urban ecosystems.</p>
 <p>I hold an M.Sc. (2019) and a B.Sc. (2017) in Forestry and Environmental Science from Shahjalal University of Science and Technology, Bangladesh. From 2020 to 2022 I worked as a research assistant on several projects that led to peer-reviewed publications. My overarching goal is to understand greenhouse gas fluxes in forest and urban ecosystems and to inform climate change mitigation.</p>
 </div>
-<figure><img src="images/photo-07.jpg" alt="Rezaul Karim presenting research"><figcaption>Presenting research at the University of Toronto</figcaption></figure>
+<figure><img src="images/about.jpg" alt="Portrait of Rezaul Karim" style="aspect-ratio:4/3;object-position:center 30%"></figure>
 </div></section>
 
 <section class="band soft"><div class="wrap">
